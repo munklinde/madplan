@@ -1,0 +1,108 @@
+* { box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  background: #f4f6f3;
+  color: #222;
+}
+
+header {
+  background: #2e7d32;
+  color: #fff;
+  padding: 1.5rem 2rem;
+}
+header h1 { margin: 0 0 0.25rem; }
+header p { margin: 0; opacity: 0.9; }
+
+main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.panel {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.panel.wide { grid-column: 1 / -1; }
+
+h2 { margin-top: 0; font-size: 1.15rem; color: #2e7d32; }
+
+.control { margin-bottom: 1rem; }
+.control label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+.hint { font-size: 0.85rem; color: #666; font-weight: 400; margin: 0.25rem 0 0; }
+
+input[type="range"] { width: 100%; }
+input[type="number"], input[type="text"] {
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chip {
+  border: 1px solid #2e7d32;
+  background: #fff;
+  color: #2e7d32;
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.chip.active { background: #2e7d32; color: #fff; }
+
+button.primary {
+  background: #2e7d32;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+button.primary:hover { background: #256428; }
+
+.command-row { display: flex; gap: 0.5rem; }
+.command-row input { flex: 1; }
+.command-row button {
+  border: 1px solid #2e7d32;
+  background: #fff;
+  color: #2e7d32;
+  border-radius: 6px;
+  padding: 0 1rem;
+  cursor: pointer;
+}
+
+#commandFeedback.ok { color: #2e7d32; }
+#commandFeedback.warn { color: #b3261e; }
+
+#summary { font-size: 1.05rem; }
+#summary .ok { color: #2e7d32; font-weight: 600; }
+#summary .warn { color: #b3261e; font-weight: 600; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+th, td {
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid #e3e3e3;
+  vertical-align: top;
+}
+th { background: #eef4ee; color: #2e7d32; }
+.meal-type { font-weight: 600; color: #555; }
+.meal-cost { color: #777; font-size: 0.85rem; }
+.offers { font-size: 0.85rem; color: #444; }
+
+.store-offers { margin-bottom: 0.4rem; }
+#offersUsed h3 { color: #2e7d32; margin-bottom: 0.4rem; }
+
+@media (max-width: 800px) {
+  main { grid-template-columns: 1fr; padding: 1rem; }
+  header { padding: 1rem; }
+}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Madplan — ugentlig madplan på baggrund af tilbud</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>🍽️ Madplan på tilbud</h1>
+    <p>Lav en madplan for et valgt antal dage ud fra ugens tilbud i dine lokalbutikker — med diæt-hensyn og prisramme.</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Parametre</h2>
+
+      <div class="control">
+        <label for="days">Antal dage: <span id="daysVal">7 dage</span></label>
+        <input type="range" id="days" min="1" max="14" value="7" />
+      </div>
+
+      <div class="control">
+        <label for="stores">Antal lokalbutikker: <span id="storesVal">3 butikker</span></label>
+        <input type="range" id="stores" min="1" max="8" value="3" />
+        <p class="hint">Butikker i rækkefølge: <span id="storeList"></span></p>
+      </div>
+
+      <div class="control">
+        <label>Diæt-udfordringer:</label>
+        <div id="dietChips" class="chips"></div>
+      </div>
+
+      <div class="control">
+        <label for="budget">Prisramme (samlet, valgfri):</label>
+        <input type="number" id="budget" min="0" step="10" placeholder="f.eks. 500" /> kr.
+      </div>
+
+      <button id="generate" class="primary">Generér madplan</button>
+    </section>
+
+    <section class="panel">
+      <h2>Skru på parametrene med tekst</h2>
+      <p class="hint">Skriv f.eks. <em>„5 dage, 2 butikker, vegansk og glutenfri, budget 300 kr“</em> eller <em>„en uge, fire butikker, laktosefri, maks 600 kroner“</em>.</p>
+      <div class="command-row">
+        <input type="text" id="command" placeholder="7 dage, 3 butikker, vegetar, budget 400 kr" />
+        <button id="applyCommand">Anvend</button>
+      </div>
+      <p id="commandFeedback"></p>
+    </section>
+
+    <section class="panel wide">
+      <h2>Madplan</h2>
+      <p id="summary"></p>
+      <table id="planTable">
+        <thead>
+          <tr>
+            <th>Dag</th>
+            <th>Måltider</th>
+            <th>Pris</th>
+            <th>Tilbud brugt</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div id="offersUsed"></div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
